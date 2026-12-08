@@ -11,3 +11,20 @@
 .layers h2:not(:first-child){margin-top:2px}
 .leaflet-container .leaflet-control-attribution{font-size:10px;max-width:calc(100% - 130px);text-align:right;background:#ffffffe3}
 @media(max-width:650px){.basemap-quick{bottom:16px;left:12px;width:72px;height:70px;border-radius:14px;padding:6px}.basemap-quick span{font-size:11px}.leaflet-container .leaflet-control-attribution{font-size:8px;max-width:calc(100% - 94px)}}
+
+
+/* Landslide susceptibility legend: colors come from existing inline map palette. */
+.layers { max-height: calc(100% - 90px); overflow-y: auto; scrollbar-width: thin; }
+.hazard-key { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto repeat(3, auto); grid-auto-flow: column; gap: 7px 12px; }
+.hazard-key:not(:has(h3))::before { grid-column: 1 / -1; grid-row: 1; content: "Landslide susceptibility legend"; font-size: 12px; font-weight: 650; color: var(--muted); margin-bottom: 2px; }
+.hazard-key h3 { grid-column: 1 / -1; grid-row: 1; font-size: 12px; font-weight: 650; color: var(--muted); margin: 0; }
+.hazard-key ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.hazard-key > span, .hazard-key li { display: flex; align-items: center; gap: 7px; font-size: 13px; line-height: 1.4; }
+.hazard-key > span > i, .hazard-key .hazard-swatch { display: block; width: 22px; height: 14px; flex: 0 0 22px; border: 1px solid #0002; border-radius: 3px; }
+
+/* External context: dashed geographic boundary and solid connecting roads. */
+.road-key{display:grid;gap:7px;border-top:1px solid var(--line);padding-top:10px;margin-top:8px;font-size:12px;line-height:1.4;color:var(--muted)}
+.road-key strong{font-weight:650}
+.road-key > div{display:flex;align-items:center;gap:8px}
+.outlier-swatch,.external-road-swatch{width:24px;flex:0 0 24px;border-top:2px dashed}
+.external-road-swatch{border-top-style:solid}
