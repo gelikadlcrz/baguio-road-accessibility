@@ -1,0 +1,27 @@
+
+# Dependencies
+node_modules/
+
+# Production builds
+dist/
+dist-ssr/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Deployment
+.vercel/
+
+# Operating system
+.DS_Store
+Thumbs.db
