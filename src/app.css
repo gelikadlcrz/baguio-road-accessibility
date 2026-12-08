@@ -62,3 +62,65 @@
 .road-panel .sheet-chevron{flex-shrink:0}
 @media(max-width:900px){.sheet.road-panel:not(.collapsed){width:340px}}
 @media(max-width:650px){.sheet.road-panel:not(.collapsed){width:auto;max-height:60%}.road-panel .rank-filters select{font-size:16px}}
+
+/* Keep the basemap thumbnail in its own space, below the ranking sheet. */
+.ranking-workspace .sheet.road-panel:not(.collapsed){max-height:calc(100% - 224px)}
+.ranking-workspace .road-panel .data-notice{background:#f3f5f2;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:12px;line-height:1.5;color:#52665a;margin:10px 0}
+.road-panel .rank-filters option:disabled{color:#87958c}
+.road-panel .rank-table th:last-child{width:94px}
+@media(max-width:650px){
+ .ranking-workspace .sheet.road-panel{bottom:98px}
+ .ranking-workspace .sheet.road-panel:not(.collapsed){max-height:min(60%,calc(100% - 170px))}
+ .ranking-workspace:not(.panel-collapsed) .controls{bottom:calc(min(60%,100% - 170px) + 108px)}
+}
+/* Short desktop windows: move the thumbnail to the lower right of the sheet. */
+@media(min-width:651px) and (max-height:440px){
+ .ranking-workspace .basemap-quick{left:420px}
+ .ranking-workspace .sheet.road-panel:not(.collapsed){max-height:calc(100% - 106px)}
+}
+.road-panel .detail-score strong{overflow-wrap:anywhere}
+
+/* Preliminary hospital-accessibility details. */
+.impact-details{border-top:1px solid var(--line);padding-top:10px;margin:12px 0;font-size:12px}
+.impact-details summary{cursor:pointer;font-weight:650;padding:5px 0;color:#285f4c}
+.impact-list{display:grid;gap:8px;margin-top:8px}
+.impact-row,.selected-impact{border:1px solid var(--line);border-radius:8px;padding:9px;background:#f6f8f5;overflow-wrap:anywhere}
+.impact-row>strong{display:block;margin-bottom:5px;color:#263b32}
+.impact-row .pair,.selected-impact .pair{font-size:12px}
+.selected-impact{margin:12px 0}
+
+/* Data Explorer: reserve a dedicated lane for the basemap thumbnail.
+   Desktop: sheet top 86px + thumbnail bottom 28px + height 94px + 16px gap. */
+.workspace:not(.ranking-workspace) .sheet:not(.collapsed){
+  height:auto;
+  max-height:calc(100% - 224px);
+}
+.workspace:not(.ranking-workspace) .sheet-content{
+  flex:0 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+}
+/* Mobile: the sheet is bottom-anchored, so lift both open and collapsed
+   states above the 70px thumbnail (16px bottom inset + 12px gap). */
+@media(max-width:650px){
+  .workspace:not(.ranking-workspace) .sheet{bottom:98px}
+  .workspace:not(.ranking-workspace) .sheet:not(.collapsed){
+    max-height:min(43%,calc(100% - 170px));
+  }
+  .workspace:not(.ranking-workspace):not(.panel-collapsed) .controls{
+    bottom:calc(min(43%,100% - 170px) + 108px);
+  }
+  .workspace:not(.ranking-workspace).panel-collapsed .controls{bottom:162px}
+}
+/* Very short desktop windows: put the thumbnail beside the panel instead
+   of taking away the already limited vertical reading space. */
+@media(min-width:651px) and (max-height:440px){
+  .workspace:not(.ranking-workspace) .basemap-quick{left:368px}
+  .workspace:not(.ranking-workspace) .sheet:not(.collapsed){max-height:calc(100% - 106px)}
+}
+@media(min-width:651px) and (max-width:900px) and (max-height:440px){
+  .workspace:not(.ranking-workspace) .basemap-quick{left:340px}
+}
