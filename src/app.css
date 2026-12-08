@@ -1,1 +1,13 @@
 .map.leaflet-container{z-index:0;background:#edf0e9;font-family:inherit;touch-action:pan-x pan-y}.leaflet-container .controls{z-index:900;pointer-events:auto}.rank-table tbody tr{cursor:pointer}.rank-table tbody tr:hover{background:#eaf3ed}.source-credit{position:absolute;bottom:0;right:0;background:#ffffffdc;padding:3px 8px;color:#516159;font-size:10px;z-index:11}.load-state{min-height:100vh;display:grid;place-content:center;gap:12px;color:#143f34}.load-state button{border:1px solid #a6b5a9;border-radius:18px;padding:9px}.detail-area{align-items:flex-start}.segment-id{display:block}.leaflet-popup-content{font-size:13px}.leaflet-container .leaflet-interactive{cursor:pointer}
+
+/* Basemap selector: switching background tiles does not remount the study overlays. */
+.basemap-quick{position:absolute;bottom:28px;left:18px;width:96px;height:94px;z-index:25;border:3px solid #fff;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);background-color:#8a9a78;background-size:cover;background-position:center;display:flex;align-items:flex-end;justify-content:flex-start;padding:8px;transition:transform .15s ease,box-shadow .15s ease}
+.basemap-quick:hover{transform:translateY(-2px);box-shadow:0 6px 22px #20362d40}
+.basemap-quick--streets{background-image:linear-gradient(0deg,#15251c99,transparent 70%),url('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/12/1858/3420')}
+.basemap-quick--satellite{background-image:linear-gradient(0deg,#15251c99,transparent 70%),url('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/12/1858/3420')}
+.basemap-quick span{color:white;font-size:12px;font-weight:750;text-shadow:0 1px 4px #000b}
+.basemap-options{border:0;border-bottom:1px solid var(--line);padding:0 0 10px;margin:0 0 13px;min-width:0}
+.basemap-options legend{font-size:12px;font-weight:650;color:var(--muted);padding:0;margin-bottom:3px}
+.layers h2:not(:first-child){margin-top:2px}
+.leaflet-container .leaflet-control-attribution{font-size:10px;max-width:calc(100% - 130px);text-align:right;background:#ffffffe3}
+@media(max-width:650px){.basemap-quick{bottom:16px;left:12px;width:72px;height:70px;border-radius:14px;padding:6px}.basemap-quick span{font-size:11px}.leaflet-container .leaflet-control-attribution{font-size:8px;max-width:calc(100% - 94px)}}
