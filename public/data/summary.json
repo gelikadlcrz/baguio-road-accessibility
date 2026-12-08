@@ -1,0 +1,9 @@
+{
+  "barangays": 129,
+  "roads": 7565,
+  "hospitals": 5,
+  "susceptibilityCoverage": 95.58102587746117,
+  "candidates": 6831,
+  "baseline": null,
+  "source": "Processed data mining project (interim, not thesis findings)"
+}
