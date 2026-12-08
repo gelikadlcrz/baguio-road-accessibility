@@ -28,3 +28,37 @@
 .road-key > div{display:flex;align-items:center;gap:8px}
 .outlier-swatch,.external-road-swatch{width:24px;flex:0 0 24px;border-top:2px dashed}
 .external-road-swatch{border-top-style:solid}
+
+.preview-heading{font-size:16px;margin:8px 0 4px}.preview-note{font-size:12px;color:#67776f;margin:6px 0 12px;line-height:1.5}.road-key{display:grid;gap:7px;border-top:1px solid #e2e8e1;padding-top:12px;margin-top:10px;font-size:12px}.road-key span,.road-score{display:flex;align-items:center;gap:7px}.road-key i{width:24px;height:4px;border-radius:3px;display:inline-block}.road-score i{width:8px;height:8px;border-radius:50%;flex-shrink:0}.road-key small{color:#67776f;line-height:1.4}.future-methods{border-top:1px solid #e2e8e1;margin-top:16px;padding-top:12px}.future-methods summary{font-weight:650;cursor:pointer;margin-bottom:8px}.future-method{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;font-size:12px}.future-method small{color:#67776f}.road-score{white-space:nowrap}
+
+/* One scrolling panel, with natural-height results instead of a shrinking nested table. */
+.sheet.road-panel:not(.collapsed){width:390px;height:auto;max-height:calc(100% - 116px)}
+.sheet.road-panel:not(.collapsed) .sheet-content{display:block;flex:0 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;padding-bottom:20px}
+.road-panel .rank-filters{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px}
+.road-panel .rank-filters label{min-width:0;font-size:12px;font-weight:600}
+.road-panel .rank-filters select{appearance:none;-webkit-appearance:none;box-sizing:border-box;width:100%;min-height:42px;padding:10px 36px 10px 12px;font-size:13px;line-height:1.4;color:#263b32;background:#f6f8f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23566d60' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;cursor:pointer}
+.road-panel .rank-filters select:focus-visible{outline-offset:1px}
+.road-panel .preview-note,.road-panel .sheet-title,.road-panel .future-method span{overflow-wrap:anywhere}
+.ranking-results{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.ranking-results-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ranking-results-heading h2{margin:0}
+.ranking-results-heading>span,.ranking-results-hint{font-size:12px;color:var(--muted)}
+.ranking-results-hint{line-height:1.45;margin:6px 0 10px}
+.sheet.road-panel .rank-list{max-height:none;min-height:0;overflow:visible}
+.sheet.road-panel .rank-table{margin:0;border-collapse:separate;border-spacing:0 5px;table-layout:fixed}
+.sheet.road-panel .rank-table th{position:static;background:transparent;padding:5px 6px;white-space:normal}
+.sheet.road-panel .rank-table th:first-child{width:30px}
+.sheet.road-panel .rank-table th:last-child{width:83px}
+.sheet.road-panel .rank-table td{padding:11px 6px;background:#f6f8f5;border:0;vertical-align:top;overflow-wrap:anywhere}
+.sheet.road-panel .rank-table td:first-child{border-radius:9px 0 0 9px}
+.sheet.road-panel .rank-table td:last-child{border-radius:0 9px 9px 0}
+.sheet.road-panel .rank-table tr:hover td,.sheet.road-panel .rank-table tr:focus-visible td{background:#e5f0e8}
+.road-panel .road-name,.road-panel .road-area{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.45}
+.road-panel .road-score{justify-content:flex-end;gap:4px;font-size:12px}
+.road-panel .future-methods summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;line-height:1.4;padding:4px 0}
+.road-panel .future-methods summary::-webkit-details-marker{display:none}
+.road-panel .future-methods summary::after{content:'';width:8px;height:8px;border-right:2px solid #567367;border-bottom:2px solid #567367;transform:rotate(45deg);flex:none;margin-right:4px}
+.road-panel .future-methods[open] summary::after{transform:rotate(225deg)}
+.road-panel .sheet-chevron{flex-shrink:0}
+@media(max-width:900px){.sheet.road-panel:not(.collapsed){width:340px}}
+@media(max-width:650px){.sheet.road-panel:not(.collapsed){width:auto;max-height:60%}.road-panel .rank-filters select{font-size:16px}}
